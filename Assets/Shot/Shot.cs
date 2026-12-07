@@ -15,6 +15,6 @@ public class Shot : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.position += Vector3.up * Time.deltaTime * speed;
+        transform.position += transform.up * Time.deltaTime * speed;
     }
 }

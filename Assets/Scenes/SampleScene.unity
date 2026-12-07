@@ -1688,6 +1688,7 @@ MonoBehaviour:
   move: {fileID: -847240412743973157, guid: 9aa63cedf8d5f6f4ca42a37aa98c3571, type: 3}
   shot: {fileID: 7668401672806387923, guid: 9aa63cedf8d5f6f4ca42a37aa98c3571, type: 3}
   bomb: {fileID: 1449162187121790695, guid: 9aa63cedf8d5f6f4ca42a37aa98c3571, type: 3}
+  spreadAngle: 15
 --- !u!50 &2136145158
 Rigidbody2D:
   serializedVersion: 5

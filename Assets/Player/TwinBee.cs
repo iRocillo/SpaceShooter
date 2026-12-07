@@ -19,11 +19,16 @@ public class TwinBee : MonoBehaviour
     [SerializeField] InputActionReference shot;
     [SerializeField] InputActionReference bomb;
 
+    [Header("Power-Ups")]
+    [SerializeField] float spreadAngle = 15f;
+    
+
     public int CurrentLives { get; private set; }
     public float CurrentInvulnerabilityTime { get; private set; }
     public event Action<int> OnLivesChanged;
     Vector2 rawMovement;
     bool mustShot = false;
+    float tripleShotUntil;
 
     private void Awake()
     {
@@ -54,13 +59,34 @@ public class TwinBee : MonoBehaviour
     {
         if (mustShot) {
             mustShot = false;
-            Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+            Fire();
         }
     }
 
     private void FixedUpdate()
     {
         transform.position += (Vector3)(rawMovement * 10f) * Time.deltaTime;
+    }
+
+    void Fire()
+    {
+        Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
+        if(Time.time < tripleShotUntil)
+        {
+            Instantiate(shotPrefab, shotPosition.position, Quaternion.Euler(0f, 0f, spreadAngle));
+            Instantiate(shotPrefab, shotPosition.position, Quaternion.Euler(0f, 0f, -spreadAngle));
+        }
+    }
+
+    public void ActivateTripleShot(float duration)
+    {
+        tripleShotUntil = Time.time + duration;
+    }
+
+    public void AddLife(int amount)
+    {
+        CurrentLives = CurrentLives + amount;
+        OnLivesChanged?.Invoke(CurrentLives);
     }
 
 

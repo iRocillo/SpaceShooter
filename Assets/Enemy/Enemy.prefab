@@ -121,7 +121,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 9125620287284733122}
@@ -178,6 +178,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Enemy
   speed: -10
   lifetime: 10
+  points: 100
+  powerUpPrefabs:
+  - {fileID: 5389605860597234127, guid: 61b88f434e288224f944d0a467f1f8a1, type: 3}
+  - {fileID: 5389605860597234127, guid: d8d5eca1f4501594eb35134fe4315470, type: 3}
+  dropChance: 0.2
 --- !u!50 &7219741149374584060
 Rigidbody2D:
   serializedVersion: 5
