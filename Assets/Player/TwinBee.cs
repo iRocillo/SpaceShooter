@@ -5,6 +5,11 @@ using UnityEngine.InputSystem;
 
 public class TwinBee : MonoBehaviour
 {
+
+    [Header("Lives")]
+    [SerializeField] int defaultLives = 3;
+    [SerializeField] float invulnerabilityTime = 1f;
+
     [Header("Prefabs")]
     [SerializeField] GameObject shotPrefab;
     [SerializeField] Transform shotPosition;
@@ -14,9 +19,15 @@ public class TwinBee : MonoBehaviour
     [SerializeField] InputActionReference shot;
     [SerializeField] InputActionReference bomb;
 
+    public int CurrentLives { get; private set; }
+    public float CurrentInvulnerabilityTime { get; private set; }
+    public event Action<int> OnLivesChanged;
+    Vector2 rawMovement;
+    bool mustShot = false;
+
     private void Awake()
     {
-
+        this.CurrentLives = defaultLives;
     }
 
     private void OnEnable()
@@ -31,8 +42,6 @@ public class TwinBee : MonoBehaviour
 
         shot.action.started += OnShot;
     }
-
-    
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -68,17 +77,36 @@ public class TwinBee : MonoBehaviour
         shot.action.started -= OnShot;
     }
 
-
-    Vector2 rawMovement;
     private void OnMove(InputAction.CallbackContext ctx)
     {
         rawMovement = ctx.ReadValue<Vector2>();
 
     }
-
-    bool mustShot = false;
+    
     private void OnShot(InputAction.CallbackContext context)
     {
         mustShot = true;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.GetComponentInParent<Enemy>() != null) 
+            TakeDamage(1);
+    }
+
+    private void TakeDamage(int damage)
+    {
+        if (Time.time >= invulnerabilityTime) {
+            this.CurrentInvulnerabilityTime = Time.time + invulnerabilityTime;
+            this.CurrentLives = Math.Max(0, this.CurrentLives - damage);
+            OnLivesChanged?.Invoke(this.CurrentLives);
+            if (this.CurrentLives == 0)
+                Die();
+        }
+    }
+
+    private void Die()
+    {
+        gameObject.SetActive(false);
     }
 }
