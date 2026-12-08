@@ -219,6 +219,8 @@ MonoBehaviour:
   - {fileID: 5847563630276917878, guid: 61b88f434e288224f944d0a467f1f8a1, type: 3}
   - {fileID: 98564319899622340, guid: 4bb1a7d767e2d19489f9f3734c0369fa, type: 3}
   dropChance: 0.2
+  deathClip: {fileID: 8300000, guid: f36cb00c751788c4b82dbd9050000136, type: 3}
+  deathVolume: 0.5
   lateralSpeed: 5
   descendSpeed: 0
   stepDown: 0.3
@@ -239,6 +241,8 @@ MonoBehaviour:
   shotPoint: {fileID: 6058941418633694437}
   minInterval: 0.5
   maxInterval: 1
+  shotClip: {fileID: 8300000, guid: b5d1f1f1a23bad648bbdb8461a8c5654, type: 3}
+  shotVolume: 0.3
 --- !u!4 &5477244232077523567 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4893933893643010115, guid: c0eae8291dd3a214d8f48aadef70dd78, type: 3}

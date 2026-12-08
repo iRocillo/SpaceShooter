@@ -12,6 +12,10 @@ public class Enemy : MonoBehaviour
     [SerializeField] GameObject[] powerUpPrefabs;
     [SerializeField, Range(0f, 1f)] float dropChance = 0.2f;
 
+    [Header("Audio")]
+    [SerializeField] AudioClip deathClip;
+    [SerializeField, Range(0f, 1f)] float deathVolume = 0.5f;
+
     public static event Action<int> OnEnemyKilled;
 
     bool isDead;
@@ -42,6 +46,7 @@ public class Enemy : MonoBehaviour
                 isDead = true;
                 if (hitByShot)
                 {
+                    SfxPlayer.Play(deathClip, deathVolume);
                     OnEnemyKilled?.Invoke(points);
                     TryDropPowerUp();
                 }
@@ -57,7 +62,7 @@ public class Enemy : MonoBehaviour
 
     void TryDropPowerUp()
     {
-        if(this.powerUpPrefabs.Length != 0 || UnityEngine.Random.value > this.dropChance)
+        if (powerUpPrefabs.Length > 0 && UnityEngine.Random.value < dropChance)
         {
             GameObject prefab = powerUpPrefabs[UnityEngine.Random.Range(0, this.powerUpPrefabs.Length)];
             Instantiate(prefab, transform.position, Quaternion.identity);

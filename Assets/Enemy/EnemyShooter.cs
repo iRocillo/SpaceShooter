@@ -8,6 +8,10 @@ public class EnemyShooter : MonoBehaviour
     [SerializeField] float minInterval = 1.5f;
     [SerializeField] float maxInterval = 3f;
 
+    [Header("Audio")]
+    [SerializeField] AudioClip shotClip;
+    [SerializeField, Range(0f, 1f)] float shotVolume = 0.3f;
+
     float nextShotTime;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -21,6 +25,7 @@ public class EnemyShooter : MonoBehaviour
     {
         if(Time.time >= nextShotTime)
         {
+            SfxPlayer.Play(shotClip, shotVolume);
             ScheduleNext();
             if(transform.position.y <= ScreenBounds.Top)
             {

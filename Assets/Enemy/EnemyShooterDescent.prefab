@@ -173,6 +173,10 @@ PrefabInstance:
       value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 8756058840078330620, guid: 8334659ee474b2045b730cd0e57e4a34, type: 3}
+      propertyPath: shotClip
+      value: 
+      objectReference: {fileID: 8300000, guid: b5d1f1f1a23bad648bbdb8461a8c5654, type: 3}
+    - target: {fileID: 8756058840078330620, guid: 8334659ee474b2045b730cd0e57e4a34, type: 3}
       propertyPath: maxInterval
       value: 1
       objectReference: {fileID: 0}

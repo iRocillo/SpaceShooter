@@ -396,7 +396,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -16, y: 320}
+  m_AnchoredPosition: {x: 0, y: 396}
   m_SizeDelta: {x: 339.2419, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &433740212
@@ -625,7 +625,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -79, y: 113}
+  m_AnchoredPosition: {x: -156, y: 239}
   m_SizeDelta: {x: 395.816, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &617784772
@@ -648,9 +648,23 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'WASD - Move
+  m_text: 'Keyboard and Mouse
+
+    WASD - Move
 
     Left click - Shoot
+
+    Esc - Pause
+
+
+    Gamepad
+
+    Left Joystick - Move
+
+    B - Shoot
+
+    Start - Pause
+
 
 '
   m_isRightToLeft: 0
@@ -718,7 +732,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: -267.66724, w: 0}
+  m_margin: {x: 0, y: 0, z: -426.78906, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -762,6 +776,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
   gameSceneName: SampleScene
+  startAction: {fileID: -3777790874240140569, guid: 9aa63cedf8d5f6f4ca42a37aa98c3571, type: 3}
 --- !u!4 &872287023
 Transform:
   m_ObjectHideFlags: 0
@@ -813,7 +828,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 30, y: -131}
+  m_AnchoredPosition: {x: 33.117, y: -379}
   m_SizeDelta: {x: 273.0083, y: 40.1505}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1359999609

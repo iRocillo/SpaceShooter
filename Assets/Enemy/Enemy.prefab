@@ -183,6 +183,8 @@ MonoBehaviour:
   - {fileID: 5847563630276917878, guid: 61b88f434e288224f944d0a467f1f8a1, type: 3}
   - {fileID: 98564319899622340, guid: 4bb1a7d767e2d19489f9f3734c0369fa, type: 3}
   dropChance: 0.2
+  deathClip: {fileID: 8300000, guid: f36cb00c751788c4b82dbd9050000136, type: 3}
+  deathVolume: 0.5
 --- !u!50 &7219741149374584060
 Rigidbody2D:
   serializedVersion: 5

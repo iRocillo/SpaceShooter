@@ -24,7 +24,13 @@ public class TwinBee : MonoBehaviour
 
     [Header("Bounds")]
     [SerializeField] float boundsMargin = 0.3f;
-    
+
+    [Header("Audio")]
+    [SerializeField] AudioClip shotClip;
+    [SerializeField, Range(0f, 1f)] float shotVolume = 0.5f;
+    [SerializeField] AudioClip hitClip;
+    [SerializeField, Range(0f, 1f)] float hitVolume = 0.6f;
+
 
     public int CurrentLives { get; private set; }
     public float CurrentInvulnerabilityTime { get; private set; }
@@ -60,7 +66,14 @@ public class TwinBee : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (mustShot) {
+        if (Time.timeScale <= 0f)
+        {
+            mustShot = false;
+            return;
+        }
+
+        if (mustShot)
+        {
             mustShot = false;
             Fire();
         }
@@ -74,6 +87,7 @@ public class TwinBee : MonoBehaviour
 
     void Fire()
     {
+        SfxPlayer.Play(shotClip, shotVolume);
         Instantiate(shotPrefab, shotPosition.position, Quaternion.identity);
         if(Time.time < tripleShotUntil)
         {
@@ -127,6 +141,7 @@ public class TwinBee : MonoBehaviour
     public void TakeDamage(int damage)
     {
         if (Time.time >= invulnerabilityTime) {
+            SfxPlayer.Play(hitClip, hitVolume);
             this.CurrentInvulnerabilityTime = Time.time + invulnerabilityTime;
             this.CurrentLives = Math.Max(0, this.CurrentLives - damage);
             OnLivesChanged?.Invoke(this.CurrentLives);

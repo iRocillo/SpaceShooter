@@ -146,6 +146,8 @@ MonoBehaviour:
   speed: -2
   lifeTime: 8
   tripleShotDuration: 10
+  powerupClip: {fileID: 8300000, guid: 79da1e182633c6b41a4949a3cf2815df, type: 3}
+  powerupVolume: 0.5
 --- !u!1 &6574512790068094989
 GameObject:
   m_ObjectHideFlags: 0

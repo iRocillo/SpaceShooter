@@ -10,6 +10,10 @@ public class PowerUp : MonoBehaviour
     [SerializeField] float lifeTime = 20f;
     [SerializeField] float tripleShotDuration = 10f;
 
+    [Header("Audio")]
+    [SerializeField] AudioClip powerupClip;
+    [SerializeField, Range(0f, 1f)] float powerupVolume = 0.5f;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +29,7 @@ public class PowerUp : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         TwinBee player = collision.GetComponentInParent<TwinBee>();
+        SfxPlayer.Play(powerupClip, powerupVolume);
         if(player != null)
         {
             switch (type)
