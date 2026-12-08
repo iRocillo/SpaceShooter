@@ -10,20 +10,18 @@ public class LivesUI : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        Debug.Log("LivesUI Start. Player: " + player + " | Texto: " + livesText, this);
-        player.OnLivesChanged += UpdateText;
-        UpdateText(player.CurrentLives);
+        player.OnLivesChanged += Refresh;
+        Refresh(player.CurrentLives);
     }
 
     private void OnDestroy()
     {
-        if (player != null) player.OnLivesChanged -= UpdateText;
+        if (player != null) player.OnLivesChanged -= Refresh;
     }
 
     // Update is called once per frame
-    void UpdateText(int lives)
+    void Refresh(int lives)
     {
-        Debug.Log("UpdateText: " + lives, this);
-        livesText.text = $"Lifes: {lives}";
+        livesText.text = $" x {lives}";
     }
 }

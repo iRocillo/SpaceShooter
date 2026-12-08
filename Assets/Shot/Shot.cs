@@ -16,5 +16,14 @@ public class Shot : MonoBehaviour
     void Update()
     {
         transform.position += transform.up * Time.deltaTime * speed;
+
+        if (transform.position.y > ScreenBounds.Top)
+            Destroy(gameObject);
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.GetComponentInParent<Enemy>() != null)
+            Destroy(gameObject);
     }
 }

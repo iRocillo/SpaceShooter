@@ -4,10 +4,10 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     [Header("Stats")]
-    [SerializeField] private float speed = -10f;
-    [SerializeField] private float lifetime = 10f;
+    [SerializeField] protected float speed = -10f;
+    [SerializeField] protected float lifeTime = 10f;
     [SerializeField] private int points = 100;
-
+ 
     [Header("Power-ups")]
     [SerializeField] GameObject[] powerUpPrefabs;
     [SerializeField, Range(0f, 1f)] float dropChance = 0.2f;
@@ -17,15 +17,18 @@ public class Enemy : MonoBehaviour
     bool isDead;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    protected virtual void Start()
     {
-        Destroy(gameObject, this.lifetime);
+        if(lifeTime > 0f) Destroy(gameObject, this.lifeTime);
     }
 
     // Update is called once per frame
     void Update()
     {
-        transform.position += Vector3.up * Time.deltaTime * this.speed;
+        Move();
+
+        if (transform.position.y < ScreenBounds.Bottom)
+            Destroy(gameObject);
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -45,6 +48,11 @@ public class Enemy : MonoBehaviour
                 Destroy(gameObject);
             }
         }
+    }
+
+    protected virtual void Move()
+    {
+        transform.position += Vector3.up * Time.deltaTime * this.speed;
     }
 
     void TryDropPowerUp()

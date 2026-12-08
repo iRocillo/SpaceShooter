@@ -7,7 +7,7 @@ public class PowerUp : MonoBehaviour
 
     [SerializeField] PowerUpType type;
     [SerializeField] float speed = -2f;
-    [SerializeField] float lifeTime = 8f;
+    [SerializeField] float lifeTime = 20f;
     [SerializeField] float tripleShotDuration = 10f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -36,7 +36,9 @@ public class PowerUp : MonoBehaviour
                     player.AddLife(1);
                     break;
             }
+            Destroy(gameObject);
         }
-        Destroy(gameObject);
+        else if(!collision.GetComponentInParent<Shot>() && !collision.GetComponentInParent<Enemy>())
+            Destroy(gameObject);
     }
 }

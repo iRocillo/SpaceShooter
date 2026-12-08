@@ -7,6 +7,7 @@ public class EnemyInstantiator : MonoBehaviour
     [SerializeField] GameObject enemyPrefab;
     [SerializeField] Transform topLeft;
     [SerializeField] Transform bottomRight;
+    [SerializeField] float spawnInterval = 3f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -18,7 +19,7 @@ public class EnemyInstantiator : MonoBehaviour
 
         while (true)
         {
-            yield return new WaitForSeconds(3f);
+            yield return new WaitForSeconds(spawnInterval);
             float randX = Random.Range(topLeft.position.x, bottomRight.position.x);
             float randY = Random.Range(topLeft.position.y, bottomRight.position.y);
 

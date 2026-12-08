@@ -21,6 +21,9 @@ public class TwinBee : MonoBehaviour
 
     [Header("Power-Ups")]
     [SerializeField] float spreadAngle = 15f;
+
+    [Header("Bounds")]
+    [SerializeField] float boundsMargin = 0.3f;
     
 
     public int CurrentLives { get; private set; }
@@ -65,7 +68,8 @@ public class TwinBee : MonoBehaviour
 
     private void FixedUpdate()
     {
-        transform.position += (Vector3)(rawMovement * 10f) * Time.deltaTime;
+        Vector3 newPosition = transform.position + (Vector3)(rawMovement * 10f) * Time.deltaTime;
+        transform.position = ScreenBounds.Clamp(newPosition, boundsMargin);
     }
 
     void Fire()
@@ -120,7 +124,7 @@ public class TwinBee : MonoBehaviour
             TakeDamage(1);
     }
 
-    private void TakeDamage(int damage)
+    public void TakeDamage(int damage)
     {
         if (Time.time >= invulnerabilityTime) {
             this.CurrentInvulnerabilityTime = Time.time + invulnerabilityTime;

@@ -1,0 +1,37 @@
+using UnityEngine;
+
+public class EnemyShooter : MonoBehaviour
+{
+
+    [SerializeField] GameObject shotPrefab;
+    [SerializeField] Transform shotPoint;
+    [SerializeField] float minInterval = 1.5f;
+    [SerializeField] float maxInterval = 3f;
+
+    float nextShotTime;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        ScheduleNext();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(Time.time >= nextShotTime)
+        {
+            ScheduleNext();
+            if(transform.position.y <= ScreenBounds.Top)
+            {
+                Vector3 pos = shotPoint != null ? shotPoint.position : transform.position;
+                Instantiate(shotPrefab, pos, Quaternion.identity);
+            }
+        }
+    }
+
+    void ScheduleNext()
+    {
+        nextShotTime = Time.time + Random.Range(minInterval, maxInterval);
+    }
+}

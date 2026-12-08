@@ -32,7 +32,7 @@ public class ScoreUI : MonoBehaviour
 
     void UpdateText()
     {
-        scoreText.text = $"Points: {this.Score}";
+        scoreText.text = $"SCORE: {this.Score:D6}";
     }
 
     // Update is called once per frame
