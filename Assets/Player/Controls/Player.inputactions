@@ -3,7 +3,7 @@
     "name": "Player",
     "maps": [
         {
-            "name": "Twinbee",
+            "name": "Player",
             "id": "bd2ca4e8-ba05-4e45-9c60-0e7e0297418d",
             "actions": [
                 {
@@ -20,16 +20,6 @@
                     "name": "Shoot",
                     "type": "Button",
                     "id": "f880510c-7f8f-44d6-9f2f-46b4f8fad7ef",
-                    "expectedControlType": "",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false,
-                    "priority": 0
-                },
-                {
-                    "name": "Bomb",
-                    "type": "Button",
-                    "id": "b0de86ac-3de0-4fba-9fbf-4d92f712a528",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -153,28 +143,6 @@
                     "processors": "",
                     "groups": "",
                     "action": "Shoot",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "862814fd-7177-4ac8-b1cf-1090475bde15",
-                    "path": "<Gamepad>/buttonNorth",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Bomb",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "05ea0833-5f78-46f7-8f3f-b267732e40f8",
-                    "path": "<Keyboard>/space",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Bomb",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },

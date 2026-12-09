@@ -213,7 +213,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BouncingEnemy
   speed: 0
-  lifeTime: 0
   points: 150
   powerUpPrefabs:
   - {fileID: 5847563630276917878, guid: 61b88f434e288224f944d0a467f1f8a1, type: 3}

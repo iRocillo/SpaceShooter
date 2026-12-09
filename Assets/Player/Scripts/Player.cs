@@ -74,7 +74,6 @@ public class Player : MonoBehaviour
         {
             Fire();
         }
-        
         mustShot = false;
     }
 
