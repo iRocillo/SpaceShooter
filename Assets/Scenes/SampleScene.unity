@@ -255,7 +255,7 @@ SpriteRenderer:
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 2
-  m_Size: {x: 19, y: 15.1}
+  m_Size: {x: 25, y: 18}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -321,7 +321,7 @@ MonoBehaviour:
   enemyPrefab: {fileID: 230890457103095003, guid: 2c7e8e342b2690c4281afe9d14ecf391, type: 3}
   topLeft: {fileID: 495295005}
   bottomRight: {fileID: 1442566039}
-  spawnInterval: 6
+  spawnInterval: 2
 --- !u!4 &147223805
 Transform:
   m_ObjectHideFlags: 0
@@ -967,7 +967,7 @@ Transform:
   m_GameObject: {fileID: 650218281}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.01, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -3.5, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1057,7 +1057,6 @@ MonoBehaviour:
   shotPosition: {fileID: 2129572559}
   move: {fileID: -847240412743973157, guid: 9aa63cedf8d5f6f4ca42a37aa98c3571, type: 3}
   shot: {fileID: 7668401672806387923, guid: 9aa63cedf8d5f6f4ca42a37aa98c3571, type: 3}
-  bomb: {fileID: 1449162187121790695, guid: 9aa63cedf8d5f6f4ca42a37aa98c3571, type: 3}
   spreadAngle: 15
   boundsMargin: 0.3
   shotClip: {fileID: 8300000, guid: 5327f556178a0ed4b97ec3cd4acff047, type: 3}
@@ -1769,7 +1768,7 @@ MonoBehaviour:
   enemyPrefab: {fileID: 4123065473454940591, guid: 8334659ee474b2045b730cd0e57e4a34, type: 3}
   topLeft: {fileID: 1878827763}
   bottomRight: {fileID: 1138038530}
-  spawnInterval: 8
+  spawnInterval: 4
 --- !u!4 &1150404841
 Transform:
   m_ObjectHideFlags: 0
